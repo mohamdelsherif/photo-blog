@@ -1,0 +1,50 @@
+
+.custom-navbar {
+    background-color: #0a0a0a !important;
+
+    padding: 15px 0;
+}
+
+
+.nav-pills-custom {
+    background-color: #1a1a1a;
+    border-radius: 50px;
+    padding: 5px 15px;
+    border: 1px solid #333;
+}
+
+.nav-pills-custom .nav-link {
+    color: #ccc !important;
+    border-radius: 50px;
+    margin: 0 5px;
+    padding: 8px 20px !important;
+}
+
+
+.active {
+    background-color: #ff6600 !important;
+    color: white !important;
+}
+
+
+.btn-orange {
+    background-color: #ff6600;
+    color: white;
+    border: none;
+    font-weight: bold;
+}
+
+.btn-orange:hover {
+    background-color: #e65c00;
+    color: white;
+}
+
+.text-orange {
+    color: #ff6600;
+    font-size: 0.7rem;
+}
+
+.navbar-brand {
+    display: flex;
+    align-items: center;
+}

@@ -1,0 +1,35 @@
+<nav class="navbar navbar-expand-lg navbar-dark custom-navbar">
+  <div class="container">
+    <div class="d-flex align-items-center order-lg-1">
+      <a routerLink="" class="btn btn-orange rounded-pill px-4 me-3">ابدأ القراءة</a>
+      <i class="fas fa-search text-white cursor-pointer"></i>
+    </div>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+      title="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse justify-content-center order-lg-2" id="navbarNav">
+      <ul class="navbar-nav nav-pills-custom">
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/about" routerLinkActive="active">من نحن</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/blog" routerLinkActive="active">المدونة</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link active" routerLink="/home" routerLinkActive="active">الرئيسية</a>
+        </li>
+      </ul>
+    </div>
+
+    <a class="navbar-brand order-lg-3 ms-lg-4" routerLink="">
+      <div class="logo-text text-end">
+        <span class="d-block fw-bold h4 mb-0">عدسة</span>
+        <small class="text-orange">عالم التصوير الفوتوغرافي</small>
+      </div>
+      <img src="/logo-GdqARQRt.png" alt="Logo" width="40" class="ms-2">
+    </a>
+  </div>
+</nav>

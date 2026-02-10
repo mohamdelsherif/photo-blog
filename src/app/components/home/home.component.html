@@ -1,0 +1,206 @@
+<section class="hero-section text-center text-white">
+  <div class="container">
+    <div class="top-badge mb-4">
+      <span class="dot"></span> مرحباً بك في عدسة <span class="dot"></span>
+    </div>
+
+    <h1 class="main-title fw-bold">
+      اكتشف <span class="highlight">فن</span> <br> التصوير الفوتوغرافي
+    </h1>
+
+    <p class="sub-title text-secondary mx-auto">
+      انغمس في أسرار المحترفين ونصائح عملية لتطوير مهاراتك في التصوير.
+    </p>
+
+    <div class="d-flex justify-content-center gap-3 mt-5">
+      <button class="btn btn-outline-light rounded-pill px-4 py-2 border-secondary">
+        <i class="fas fa-info-circle me-2"></i> اعرف المزيد
+      </button>
+      <button type="button" class="btn btn-orange rounded-pill px-4 py-2" routerLink="/blog"> استكشف المقالات <i
+          class="fas fa-arrow-left ms-2"></i>
+      </button>
+    </div>
+
+    <div class="row stats-container justify-content-center mt-5 g-3">
+
+
+
+      <div class="col-6 col-md-3 col-lg-2">
+        <div class="stat-card">
+          <i class="fas fa-pen-nib icon-orange"></i>
+          <h3 class="mt-2 mb-0">6</h3>
+          <p class="text-secondary small">كاتب</p>
+        </div>
+      </div>
+      <div class="col-6 col-md-3 col-lg-2">
+        <div class="stat-card">
+          <i class="fas fa-folder icon-orange"></i>
+          <h3 class="mt-2 mb-0">4</h3>
+          <p class="text-secondary small">تصنيفات</p>
+        </div>
+      </div>
+      <div class="col-6 col-md-3 col-lg-2">
+        <div class="stat-card">
+          <i class="fas fa-users icon-orange"></i>
+          <h3 class="mt-2 mb-0">+10ألف</h3>
+          <p class="text-secondary small">قارئ</p>
+        </div>
+      </div>
+      <div class="col-6 col-md-3 col-lg-2">
+        <div class="stat-card">
+          <i class="fas fa-newspaper icon-orange"></i>
+          <h3 class="mt-2 mb-0">+50</h3>
+          <p class="text-secondary small">مقالة</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="featured-articles py-5 bg-black">
+  <div class="container text-end">
+    <div class="d-flex justify-content-between align-items-end mb-5">
+      <a routerLink="/blog" class="btn btn-orange rounded-pill px-4">عرض الكل <i
+          class="fas fa-chevron-left ms-1"></i></a>
+      <div>
+        <div class="section-badge mb-2">مميز <span class="dot"></span></div>
+        <h2 class="text-white fw-bold display-5">مقالات مختارة</h2>
+        <p class="text-secondary">محتوى منتقى لبدء رحلة تعلمك</p>
+      </div>
+    </div>
+
+    <div class="row gap-3">
+      <div class="col-12">
+        <div>
+          @for(item of featuredPosts; track item.id) {
+          <app-card routerLink="/blog/{{item.id}}" [title]="item.title" [description]="item.excerpt"
+            [readTime]="item.readTime" [authorName]="item.author.name" [date]="item.date"
+            [authorImage]="item.author.avatar" [imageUrl]="item.image" [category]="item.category"
+            layout="horizontal"></app-card>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="categories-section py-5 text-center text-white">
+  <div class="container">
+    <div class="category-header mb-5">
+      <div class="badge-pill mb-3">
+        <span class="dot"></span> التصنيفات <span class="dot"></span>
+      </div>
+      <h2 class="fw-bold display-6">استكشف حسب الموضوع</h2>
+      <p class="text-secondary">اعثر على محتوى مصمم حسب اهتماماتك</p>
+    </div>
+
+    <div class="category-grid">
+      <button class="cat-btn" [routerLink]="['/blog']" [queryParams]="{ category: 'إضاءة' }">
+        <div class="icon-box"><i class="fas fa-cog"></i></div>
+        <div class="btn-content">
+          <span class="title">إضاءة</span>
+          <span class="count">3 مقالة</span>
+        </div>
+        <i class="fas fa-chevron-left arrow"></i>
+      </button>
+
+      <button class="cat-btn" [routerLink]="['/blog']" [queryParams]="{ category: 'بورتريه' }">
+        <div class="icon-box"><i class="fas fa-user"></i></div>
+        <div class="btn-content">
+          <span class="title">بورتريه</span>
+          <span class="count">3 مقالة</span>
+        </div>
+        <i class="fas fa-chevron-left arrow"></i>
+      </button>
+
+      <button class="cat-btn" [routerLink]="['/blog']" [queryParams]="{ category: 'مناظر طبيعية' }">
+        <div class="icon-box"><i class="fas fa-mountain"></i></div>
+        <div class="btn-content">
+          <span class="title">مناظر طبيعية</span>
+          <span class="count">2 مقالة</span>
+        </div>
+        <i class="fas fa-chevron-left arrow"></i>
+      </button>
+
+      <button class="cat-btn" [routerLink]="['/blog']" [queryParams]="{ category: 'تقنيات' }">
+        <div class="icon-box"><i class="fas fa-sliders-h"></i></div>
+        <div class="btn-content">
+          <span class="title">تقنيات</span>
+          <span class="count">5 مقالة</span>
+        </div>
+        <i class="fas fa-chevron-left arrow"></i>
+      </button>
+
+      <button class="cat-btn" [routerLink]="['/blog']" [queryParams]="{ category: 'معدات' }">
+        <div class="icon-box"><i class="fas fa-camera"></i></div>
+        <div class="btn-content">
+          <span class="title">معدات</span>
+          <span class="count">3 مقالة</span>
+        </div>
+        <i class="fas fa-chevron-left arrow"></i>
+      </button>
+    </div>
+  </div>
+</section>
+
+<section class="latest-articles py-5 bg-black">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-5 text-end">
+      <a href="#" class="text-orange text-decoration-none fw-bold">عرض جميع المقالات <i
+          class="fas fa-arrow-left ms-1"></i></a>
+      <div>
+        <h2 class="text-white fw-bold">أحدث المقالات</h2>
+        <p class="text-secondary">محتوى جديد طازج من المطبعة</p>
+      </div>
+    </div>
+
+    <div class="row g-4">
+      @for(item of secandData; track item.id) {
+      <div class="col-lg-4 col-md-6">
+        <app-card routerLink="/blog/{{item.id}}" [title]="item.title" [description]="item.excerpt"
+          [readTime]="item.readTime" [authorName]="item.author.name" [date]="item.date"
+          [authorImage]="item.author.avatar" [imageUrl]="item.image" [category]="item.category"
+          layout="vertical"></app-card>
+      </div>
+      }
+    </div>
+  </div>
+</section>
+<section class="newsletter-section py-5">
+  <div class="container ">
+    <div class="newsletter-card text-center p-5 mx-auto ">
+      <div class="icon-wrapper mb-4">
+        <i class="fas fa-envelope"></i>
+      </div>
+
+      <h2 class="newsletter-title fw-bold mb-3">
+        اشترك في <span class="highlight">نشرتنا الإخبارية</span>
+      </h2>
+      <p class="newsletter-desc text-secondary mb-5">
+        احصل على نصائح التصوير الحصرية ودروس جديدة مباشرة في بريدك الإلكتروني
+      </p>
+
+      <form class="newsletter-form d-flex gap-3 justify-content-center mx-auto">
+        <div class="input-group-custom">
+          <input type="email" class="form-control shadow-none" placeholder="أدخل بريدك الإلكتروني">
+        </div>
+        <button type="submit" class="btn btn-orange rounded-3 px-4">اشترك الآن</button>
+      </form>
+
+      <div class="newsletter-footer mt-5 d-flex align-items-center justify-content-center gap-3">
+        <div class="avatars">
+          <img src="assets/img/user1.jpg" alt="user" class="avatar">
+          <img src="assets/img/user2.jpg" alt="user" class="avatar">
+          <img src="assets/img/user3.jpg" alt="user" class="avatar">
+        </div>
+        <p class="m-0 text-secondary small">
+          انضم لـ <span class="text-white fw-bold">+10,000</span> مصور
+          <span class="mx-2">•</span> بدون إزعاج
+          <span class="mx-2">•</span> إلغاء الاشتراك في أي وقت
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

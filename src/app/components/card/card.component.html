@@ -1,0 +1,38 @@
+<div class="article-card overflow-hidden mb-3" [ngClass]="layout === 'horizontal' ? 'h-layout' : 'v-layout'">
+  <div class="row g-0 h-100 flex-column" [class.flex-md-row-reverse]="layout === 'horizontal'"
+    [class.flex-md-row]="layout !== 'horizontal'">
+
+    <div [ngClass]="layout === 'horizontal' ? 'col-md-6' : 'col-12'" class="position-relative">
+      <img [src]="imageUrl" [alt]="title" class="img-fluid w-100 object-fit-cover"
+        [style.height]="layout === 'vertical' ? '200px' : '100%'">
+    </div>
+
+    <div [ngClass]="layout === 'horizontal' ? 'col-md-6' : 'col-12'"
+      class="p-4 d-flex flex-column justify-content-between bg-dark-card text-white">
+      <div>
+        <span class="badge-category m">{{category}}</span>
+        <span class="text-secondary me-2 mb-2"><i class="far fa-clock me-1"></i> {{readTime}}
+        </span>
+        <h4 class="fw-bold my-3 ">{{title}}</h4>
+        <p class="text-secondary small">{{description}}</p>
+      </div>
+
+      <div class="d-flex justify-content-between align-items-center mt-3">
+        <button type="button" class="btn-arrow" aria-label="انتقال للخلف">
+          <i class="fas fa-arrow-left"></i> اقراء المقال
+        </button>
+        <div class="author-info d-flex align-items-center">
+          <div class="text-end me-2">
+            <p class="mb-0 small fw-bold">{{authorName}}</p>
+            <small class="text-secondary">{{date}}</small>
+          </div>
+          <img [alt]="authorName ? 'صورة ' + authorName : 'صورة المؤلف'"
+            [title]="authorName ? 'صورة ' + authorName : 'صورة المؤلف'" [src]="authorImage" class="rounded-circle me-2"
+            width="30" height="30">
+        </div>
+      </div>
+    </div>
+
+
+  </div>
+</div>

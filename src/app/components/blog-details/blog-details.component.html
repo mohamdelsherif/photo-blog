@@ -1,0 +1,174 @@
+@if (post) {
+<section class="details-hero"
+  [style.background-image]="'linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.8)), url(' + post.image + ')'">
+  <div class="container">
+    <nav class="breadcrumb-nav">
+      <a routerLink="/" class="home-icon"><i class="fas fa-home"></i></a>
+      <span class="separator">/</span>
+      <a routerLink="/blog">المدونة</a>
+      <span class="separator">/</span>
+      <span class="current-cat">{{ post.category }}</span>
+    </nav>
+
+    <div class="hero-content mt-5">
+      <div class="meta-tags mb-3">
+        <span class="category-badge">{{ post.category }}</span>
+        <span class="date-info"><i class="far fa-calendar-alt ms-2"></i> {{ post.date }}</span>
+        <span class="read-time"><i class="far fa-clock ms-2"></i> {{ post.readTime }}</span>
+      </div>
+
+      <h1 class="post-main-title">{{ post.title }}</h1>
+
+      <div class="author-card-mini mt-4">
+        <img [src]="post.author.avatar" [alt]="post.author.name" class="author-img ms-3">
+        <div class="author-info">
+          <p class="author-name">{{ post.author.name }}</p>
+          <p class="author-role">{{ post.author.role }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="post-body-section py-5">
+  <div class="container">
+    <div class="row g-4">
+
+      <div class="col-lg-4 order-lg-2">
+        <div class="sticky-sidebar">
+          <div class="sidebar-card mb-4">
+            <div class="card-header-custom d-flex align-items-center  mb-4">
+              <span class="header-icon"><i class="fas fa-list-ul"></i></span>
+              <h5 class="m-0 fw-bold text-white">محتويات المقال</h5>
+            </div>
+
+            <ul class="table-of-contents p-0">
+              @for (section of articleSections; track $index) {
+              @if (section.length < 50) { <li class="toc-item">
+                <a [href]="'#section-' + $index" class="toc-link d-flex align-items-center justify-content-start">
+                  <span class="toc-number ms-3">{{ $index }}</span>
+                  <span class="toc-text">{{ section }}</span>
+                </a>
+                </li>
+                }
+                }
+            </ul>
+          </div>
+
+          <div class="info-cards d-flex gap-3 mb-4">
+            <div class="info-box flex-fill text-center">
+              <i class="fas fa-calendar-alt icon-orange mb-2"></i>
+              <h6 class="text-white m-0">{{ post.date }}</h6>
+              <small class="text-secondary">تاريخ النشر</small>
+            </div>
+            <div class="info-box flex-fill text-center">
+              <i class="fas fa-clock icon-orange mb-2"></i>
+              <h6 class="text-white m-0">{{ post.readTime }}</h6>
+              <small class="text-secondary">وقت القراءة</small>
+            </div>
+          </div>
+
+          <div class="cta-card text-center p-4">
+            <div class="cta-icon mb-3"><i class="fas fa-envelope-open-text"></i></div>
+            <h5 class="text-white mb-3">لا تفوت جديدنا</h5>
+            <p class="text-secondary small mb-4">اشترك للحصول على أحدث المقالات</p>
+            <button class="btn btn-orange w-100 py-2">تصفح المزيد</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-8 order-lg-1 text-end">
+        <div class="excerpt-box mb-5">
+          <p class="m-0 italic-text">"{{ post.excerpt }}"</p>
+        </div>
+
+        <div class="article-body">
+          @for (section of articleSections; track $index) {
+          @if (section.length < 50) { <h3 class="section-title mt-5 mb-4" [id]="'section-' + $index">
+            {{ section }}<i class="fas fa-camera-retro ms-3 icon-orange"></i>
+            </h3>
+            } @else {
+            <p class="section-text text-secondary mb-4">{{ section }}</p>
+            }
+            }
+        </div>
+        <div class="sidebar-card mb-4 mt-5">
+          <div class="card-header-custom d-flex align-items-center  mb-3">
+            <span class="header-icon"><i class="fas fa-tags"></i></span>
+            <h5 class="m-0 fw-bold text-white">الوسوم</h5>
+          </div>
+          <div class="d-flex flex-wrap gap-2 justify-content-start">
+            @for (tag of post.tags; track tag) {
+            <span class="tag-badge">#{{ tag }}</span>
+            }
+          </div>
+        </div>
+
+        <div class="sidebar-card mb-4">
+          <div class="card-header-custom d-flex align-items-center  mb-3">
+            <span class="header-icon"><i class="fas fa-share-alt"></i></span>
+            <h5 class="m-0 fw-bold text-white">شارك المقال</h5>
+          </div>
+          <div class="d-flex gap-2 justify-content-end">
+            <button class="share-btn"><i class="fab fa-x-twitter"></i></button>
+            <button class="share-btn"><i class="fab fa-linkedin-in"></i></button>
+            <button class="share-btn"><i class="fab fa-whatsapp"></i></button>
+            <button class="share-btn"><i class="fas fa-link"></i></button>
+          </div>
+        </div>
+
+        <div class="author-detailed-card p-4 d-flex align-items-center gap-4">
+          <div class="author-avatar-wrapper">
+            <img [src]="post.author.avatar" [alt]="post.author.name" class="author-large-img">
+          </div>
+          <div class="author-text-content text-end flex-grow-1">
+            <span class="text-orange small fw-bold">كاتب المقال</span>
+            <h4 class="text-white my-2">{{ post.author.name }}</h4>
+            <p class="text-secondary mb-2">{{ post.author.role }}</p>
+            <p class=" small lh-lg">
+              مصور محترف شغوف بمشاركة المعرفة والخبرات في عالم التصوير الفوتوغرافي، يسعى دائماً لتقديم محتوى ملهم ومفيد
+              للمجتمع الإبداعي.
+            </p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+}
+
+
+@if (relatedPosts.length > 0) {
+<section class="related-posts-section py-5 border-top border-dark">
+  <div class="container">
+
+    <div class="d-flex align-items-center justify-content-between mb-5">
+      <a routerLink="/blog" class="view-all-link text-decoration-none">
+        <i class="fas fa-arrow-left me-2"></i> عرض الكل
+      </a>
+      <div class="section-title-wrapper d-flex align-items-center gap-3">
+        <div class="text-end">
+          <h3 class="text-white fw-bold m-0">مقالات قد تعجبك</h3>
+          <p class="text-secondary small m-0">استكشف المزيد من المحتوى المميز</p>
+        </div>
+        <div class="title-icon">
+          <i class="fas fa-images"></i>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-4">
+      @for (item of relatedPosts; track item.id) {
+      <div class="col-md-4">
+        <app-card routerLink="/blog/{{item.id}}" [title]="item.title" [description]="item.excerpt"
+          [readTime]="item.readTime" [authorName]="item.author.name" [date]="item.date"
+          [authorImage]="item.author.avatar" [imageUrl]="item.image" [category]="item.category"
+          layout="vertical"></app-card>
+      </div>
+      }
+    </div>
+
+  </div>
+</section>
+}

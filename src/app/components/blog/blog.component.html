@@ -1,0 +1,96 @@
+<section class="blog-hero">
+  <div class="container text-center">
+    <div class="blog-badge mb-4">
+      مدونتنا <i class="far fa-copy ms-2"></i> <span class="dot"></span>
+    </div>
+
+    <h1 class="blog-title fw-bold">
+      استكشف <span class="highlight">مقالاتنا</span>
+    </h1>
+
+    <p class="blog-sub-title text-secondary mx-auto mt-3">
+      اكتشف الدروس والرؤى وأفضل الممارسات للتطوير الحديث
+    </p>
+  </div>
+</section>
+
+<section class="blog-contact ">
+  <div class="container my-5">
+    <div class="row g-3 align-items-center mb-5">
+
+      <div class="col-lg-4 order-lg-2">
+        <div class="search-box position-relative">
+          <i class="fas fa-search position-absolute top-50 start-0 translate-middle-y ms-3 text-secondary"></i>
+          <input type="text" class="form-control search-input ps-5" placeholder="ابحث في المقالات..."
+            [(ngModel)]="searchQuery" (input)="applyFilter()">
+        </div>
+      </div>
+
+      <div class="col-lg-8 order-lg-1">
+        <div class="d-flex flex-wrap gap-2 justify-content-start">
+          @for (cat of categories; track cat.name) {
+          <button class="category-btn" (click)="updateCategory(cat.name)"
+            [class.active]="selectedCategory === cat.name">
+            {{ cat.name }}
+          </button>
+          } @empty {
+          <span class="text-secondary">لا توجد تصنيفات</span>
+          }
+          <button class="btn category-btn" [class.active]="selectedCategory === 'جميع المقالات'"
+            (click)="selectCategory('جميع المقالات')">
+            جميع المقالات
+          </button>
+
+        </div>
+      </div>
+
+    </div>
+
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+      <div class="layout-switcher d-flex align-items-center">
+        <div class="switcher-wrapper p-1 d-flex gap-1">
+          <button class="switcher-btn" [class.active]="viewMode === 'horizontal'" (click)="setLinkLayout('horizontal')">
+            <i class="fas fa-bars"></i> </button>
+
+          <button class="switcher-btn" [class.active]="viewMode === 'vertical'" (click)="setLinkLayout('vertical')">
+            <i class="fas fa-th-large"></i> </button>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="row g-4">
+      @for(item of paginatedPosts; track item.id) {
+      <div [class]="viewMode === 'horizontal' ? 'col-12' : 'col-md-4'">
+        <app-card routerLink="/blog/{{item.id}}" [title]="item.title" [description]="item.excerpt"
+          [readTime]="item.readTime" [authorName]="item.author.name" [date]="item.date"
+          [authorImage]="item.author.avatar" [imageUrl]="item.image" [category]="item.category"
+          [layout]="viewMode"></app-card>
+      </div>
+      }
+    </div>
+
+    <div class="pagination-container mt-5">
+      <div class="pagination-wrapper">
+        <button class="page-nav-btn" [disabled]="currentPage === 1" (click)="goToPage(currentPage - 1)">
+          <i class="fas fa-chevron-right"></i> </button>
+
+        <div class="page-numbers">
+          @for (p of pagesArray; track p) {
+          <button class="page-num" [class.active]="currentPage === p" (click)="goToPage(p)">
+            {{ p }}
+          </button>
+          }
+        </div>
+
+        <button class="page-nav-btn" [disabled]="currentPage === totalPages" (click)="goToPage(currentPage + 1)">
+          <i class="fas fa-chevron-left"></i>
+        </button>
+      </div>
+
+      <p class="page-info mt-3">صفحة {{currentPage}} من {{totalPages}}</p>
+    </div>
+  </div>
+</section>
